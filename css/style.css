@@ -1,0 +1,57 @@
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    border: 2px solid black;
+    padding: 10px;
+    background-color: white;
+}
+
+@media screen and (min-width: 772px) {
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    figure {
+        border-radius: 50%;
+    }
+
+    .grid figure:last-child {
+        grid-column: 1 / span 2;
+    }
+
+}
+
+@media screen and (min-width: 992px) {
+
+    .grid figure:nth-child(3n) {
+        grid-column: 1 / span 2;
+    }
+
+    figure {
+        border-radius: 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
+
+@media (prefers-color-scheme: dark) {
+
+    figure {
+        background-color: #333;
+        color: #f5f5a0;
+        border: 2px solid black;
+    }
+
+}
